@@ -1,5 +1,6 @@
-import UniformPrefixK3Wall
-import Solution
+module
+public import UniformPrefixK3Wall
+public import Solution
 
 #print axioms UniformPrefixK3Wall.pure_gap_cumulative_bound
 #print axioms UniformPrefixK3Wall.pure_gap_quarter_wall
