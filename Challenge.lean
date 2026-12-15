@@ -27,16 +27,9 @@ def occupiedLen (sched : PureGapSchedule) : Nat → Nat
   | 0 => 0
   | j + 1 => occupiedLen sched j + (sched.M (j + 1) - sched.G j)
 
-def base3Schedule : PureGapSchedule where
-  M j := 3 ^ j
-  G j := 2 * 3 ^ j
-  h_gap_lo _ := Nat.le_refl _
-  h_blk_hi i := by
-    have h : 3 ^ (i + 1) = 3 * 3 ^ i := by rw [Nat.pow_succ, Nat.mul_comm]
-    omega
-  h_mono i := by
-    have h : 3 ^ (i + 1) = 3 * 3 ^ i := by rw [Nat.pow_succ, Nat.mul_comm]
-    omega
+def base3OccupiedLen : Nat → Nat
+  | 0 => 0
+  | j + 1 => base3OccupiedLen j + (3 ^ (j + 1) - 2 * 3 ^ j)
 
 theorem target_pure_gap_cumulative_bound (sched : PureGapSchedule) (j : Nat) :
     2 * occupiedLen sched j + sched.M 0 ≤ sched.M j := by
@@ -47,7 +40,7 @@ theorem target_pure_gap_quarter_wall (sched : PureGapSchedule) (j : Nat) :
   sorry
 
 theorem target_base3Schedule_tight (j : Nat) :
-    4 * occupiedLen base3Schedule j + 2 = base3Schedule.G j := by
+    4 * base3OccupiedLen j + 2 = 2 * 3 ^ j := by
   sorry
 
 theorem target_mod3_zero_one_no_mixed_ap3 (A B : Nat → Prop)
