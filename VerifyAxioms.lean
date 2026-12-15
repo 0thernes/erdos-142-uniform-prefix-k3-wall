@@ -1,0 +1,18 @@
+import UniformPrefixK3Wall
+import Solution
+
+#print axioms UniformPrefixK3Wall.pure_gap_cumulative_bound
+#print axioms UniformPrefixK3Wall.pure_gap_quarter_wall
+#print axioms UniformPrefixK3Wall.pure_gap_quarter_ratio
+#print axioms UniformPrefixK3Wall.base3Schedule_tight
+#print axioms UniformPrefixK3Wall.mod3_zero_one_no_mixed_ap3
+#print axioms UniformPrefixK3Wall.parallel_mod3_pythagorean_comma
+#print axioms UniformPrefixK3Wall.k3_base4_crossing_witness
+#print axioms UniformPrefixK3Wall.parity_two_block_zero_gap
+#print axioms UniformPrefixK3Wall.Palomar.target_pure_gap_cumulative_bound
+#print axioms UniformPrefixK3Wall.Palomar.target_pure_gap_quarter_wall
+#print axioms UniformPrefixK3Wall.Palomar.target_base3Schedule_tight
+#print axioms UniformPrefixK3Wall.Palomar.target_mod3_zero_one_no_mixed_ap3
+#print axioms UniformPrefixK3Wall.Palomar.target_parallel_mod3_pythagorean_comma
+#print axioms UniformPrefixK3Wall.Palomar.target_k3_base4_crossing_witness
+#print axioms UniformPrefixK3Wall.Palomar.target_parity_two_block_zero_gap

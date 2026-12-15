@@ -1,0 +1,12 @@
+name = "UniformPrefixK3Wall"
+version = "0.1.0"
+defaultTargets = ["UniformPrefixK3Wall", "Solution"]
+
+[[lean_lib]]
+name = "UniformPrefixK3Wall"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

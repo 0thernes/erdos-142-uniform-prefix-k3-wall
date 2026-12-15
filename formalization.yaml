@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: 'Universal k = 3 Uniform Prefix 1/4 Pure-Gap Wall and Pythagorean-Comma Obstruction (Zero-Mathlib Lean 4)'
+  description: 'Zero-Mathlib, constructive (zero Classical.choice) Lean 4.35.0 formalization of 7 structural theorems on infinite 3-AP-free prefix sets (Playbook #40 / Atlas Issue #8 / SP-46): (1) telescoping half-horizon bound 2 * occupiedLen(j) + M_0 <= M_j for every crossing-free pure-gap schedule; (2) universal 1/4 pure-gap wall 4 * occupiedLen(j) + 2 * M_0 <= G_j; (3) exact tightness of the base-3 schedule at every stage; (4) complete independence of 3-AP-free sets on 3Z and 3Z+1; (5) exact integer Pythagorean-comma certificate 3^5 = 243 < 256 = 2^8 proving (2/3) * log_3(3/2) < 1/4 for parallel mod-3 universes; (6) explicit {1,4,7} crossing refutation of base-4 gluing at k = 3; and (7) zero-gap even/odd two-block gluing.'
+  authors:
+  - Alexander Stephen Donahue
+  responsible_maintainers:
+  - Alexander Stephen Donahue
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 68V15
+sources:
+- title: 'Universal k = 3 Uniform Prefix 1/4 Pure-Gap Wall and Pythagorean-Comma Obstruction'
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos-142-uniform-prefix-k3-wall
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Original zero-Mathlib constructive Lean 4.35.0 formalization (not externally peer reviewed; companion to erdos-142-atlas Issue #8 and lab/uniform_prefix_k4/).
+status:
+  scope: '7 unconditional zero-Mathlib constructive Lean 4.35.0 theorems establishing the exact 1/4 pure-gap barrier and mod-3 Pythagorean-comma obstruction for infinite 3-AP-free prefix sets. Leaves the unrestricted k = 3 uniform prefix liminf > 1/4 question (allowing non-pure-gap / non-congruence interleaving) and Erdos Problem #142 open.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Quot.sound
+  main_results:
+  - declaration: UniformPrefixK3Wall.Palomar.target_pure_gap_cumulative_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: UniformPrefixK3Wall.Palomar.target_pure_gap_quarter_wall
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: UniformPrefixK3Wall.Palomar.target_base3Schedule_tight
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: UniformPrefixK3Wall.Palomar.target_mod3_zero_one_no_mixed_ap3
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: UniformPrefixK3Wall.Palomar.target_parallel_mod3_pythagorean_comma
+    file: Solution.lean
+    sorry_count: 0
+    axioms: []
+    comparator_config: comparator.json
+  - declaration: UniformPrefixK3Wall.Palomar.target_k3_base4_crossing_witness
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: UniformPrefixK3Wall.Palomar.target_parity_two_block_zero_gap
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, verification criteria, and review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, -DwarningAsError=true.
+  notes: AI-assisted formalization under human mathematical oversight; zero sorry, zero native_decide, zero Classical.choice.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified locally with Lean 4.35.0 (-DwarningAsError=true) and leanchecker --fresh.
