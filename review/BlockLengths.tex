@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=.84in,bottom=.9in,footskip=.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{152F44}
+\definecolor{teal}{HTML}{006A68}
+\definecolor{slate}{HTML}{435768}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp block lengths in pure-gap schedules},
+ pdfauthor={OpenAI Codex},
+ pdfsubject={Explanatory note on Alexander Stephen Donahue's Lean formalization},
+ pdfkeywords={integer intervals, three-term progressions, prefix ratios, Lean}}
+\newcommand{\wallrev}{88ec17a8d90d60f120edc0e23eafaa9aac3b3557}
+\newcommand{\atlasrev}{55c7981d9144c6d05a0a051f758d0a3d0f1f859c}
+\newcommand{\wall}[2]{\href{https://github.com/0thernes/erdos-142-uniform-prefix-k3-wall/blob/\wallrev/#1}{#2}}
+\newcommand{\atlas}[2]{\href{https://github.com/0thernes/erdos-142-atlas/blob/\atlasrev/lab/strict_quarter/#1}{#2}}
+\newcommand{\banner}[1]{%
+ {\sffamily\bfseries\small\color{teal} ERD\H{O}S 142\hspace{.8em}/\hspace{.8em}EXPLANATORY NOTE
+ \hfill\color{slate}#1\par}\vspace{3pt}
+ {\color{teal}\hrule height .75pt}\vspace{13pt}}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\bfseries\LARGE #1\par}\vspace{2pt}}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\site}[3]{\colorbox{#1}{\makebox[.048\linewidth]{\color{#2}\strut #3}}}
+\newcommand{\gapsite}[1]{\site{slate!10}{slate}{#1}}
+\newcommand{\added}[1]{\site{teal}{white}{#1}}
+\newcommand{\sourcebar}{\vfill{\color{slate}\hrule height .4pt}\vspace{2pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\banner{20 DECEMBER 2026}
+\titleline{Sharp block lengths in pure-gap schedules}
+{\small\color{slate}On Alexander Stephen Donahue's Lean formalization of separated blocks\par}
+
+How much room do earlier blocks occupy when the next block begins?
+If the gaps satisfy the two separation conditions below, at most a quarter of the
+positions before that start lie in earlier blocks. The initial interval contributes an
+explicit correction.
+
+\heading{Separating two intervals}
+Work in $\mathbb N=\{0,1,\ldots\}$ with half-open integer intervals.
+A set is \emph{free} if it contains no $a<b<c$ with $a+c=2b$.
+In a \texttt{PureGapSchedule}, sequences $M_i,G_i\in\mathbb N$ satisfy, for every $i$,
+\begin{equation}
+ 2M_i\le G_i,\qquad M_{i+1}+M_i\le 2G_i,\qquad G_i\le M_{i+1}.
+\end{equation}
+Write $(M,G,N)=(M_i,G_i,M_{i+1})$. The old interval is $[0,M)$ and
+the added block is $[G,N)$. Condition (1) permits empty blocks.
+
+The union of any two free sets, one in each interval, remains free. Indeed, a crossing progression must start in the old interval and
+end in the new one. If $b<M$, then $c=2b-a<2M\le G$.
+If $b\ge G$, then $a=2b-c>2G-N\ge M$. Both cases are impossible.
+
+\heading{The sharp length bound}
+Let $S_j=\sum_{i<j}(M_{i+1}-G_i)$. This counts every position in the
+earlier added blocks, excluding $[0,M_0)$ and the block starting at $G_j$.
+For every $j\ge0$,
+\begin{equation}
+ 2S_j+M_0\le M_j,\qquad \boxed{\,4S_j+2M_0\le G_j\,}.
+\end{equation}
+\term{Proof.}By (1), $2(M_{i+1}-G_i)\le M_{i+1}-M_i$.
+Summing over $i<j$ telescopes to the first bound. Double that bound and
+use $2M_j\le G_j$ for the second. Both apply even when $G_j=0$.
+\hfill$\square$
+
+\term{Equality.}Take $M_i=3^i$ and $G_i=2\cdot3^i$.
+Both separation inequalities are equalities and block $i$ has length $3^i$.
+Thus $S_j=(3^j-1)/2$ and $4S_j+2=G_j$ for every $j$, including zero.
+The fraction $S_j/G_j=(1-3^{-j})/4$ tends to $1/4$.
+
+{\small\sffamily\centering
+\setlength{\fboxsep}{1pt}\par\vspace{3pt}
+\site{ink}{white}{0}\hfill\gapsite{1}\hfill\added{2}\hfill\gapsite{3}\hfill
+\gapsite{4}\hfill\gapsite{5}\hfill\added{6}\hfill\added{7}\hfill\added{8}\hfill
+\gapsite{9}\hfill\gapsite{10}\hfill\gapsite{11}\hfill\gapsite{12}\hfill
+\gapsite{13}\hfill\gapsite{14}\hfill\gapsite{15}\hfill\gapsite{16}\hfill\gapsite{17}\par
+\color{slate}At $G_2=18$, the two blocks $[2,3)$ and $[6,9)$ contribute $S_2=4$.
+The initial site $0$ is excluded.\par}\vspace{3pt}
+
+\heading{What changes at integer endpoints}
+For $1\le M\le G<N$, all pairs of free subsets have free union exactly when
+$2M\le G+1$ and $N+M\le2G+1$. In the two cases above the sharper estimates
+are $c\le2M-2$ and $a\ge2G-N+1$. Conversely, failure of the first or second
+test gives a crossing triple $(2M-2-G,M-1,G)$ or $(M-1,G,2G-M+1)$,
+respectively. Each triple splits into free sets of sizes one and two. For $(M,G,N)=(2,3,5)$ both
+exact tests pass and both separation inequalities in (1) fail.
+
+\sourcebar
+{\small\color{slate}
+The \wall{UniformPrefixK3Wall.lean}{main Lean file} proves (2) and ternary equality in \texttt{pure\_gap\_quarter\_wall} and
+\texttt{base3Schedule\_tight}.
+The separate \wall{IntegerGap.lean}{\texttt{IntegerGap.universal\_test}} proves the exact endpoint criterion.
+For schedules using that criterion with positive horizons and nonempty blocks,
+\wall{review/IntegerGap.pdf}{the companion study} gives $4S_j+2M_0\le G_j+1+2j$.\par}
+
+\newpage
+\banner{PROGRESSION-FREE UNIONS}
+\titleline{Which quantity does the quarter bound control?}
+For a set $A\subseteq\mathbb N$ write $A(n)=|A\cap[0,n)|$.
+Let $r_3(n)$ be the largest size of a free subset of $[0,n)$.
+An optimizing set may depend on $n$. The uniform prefix question asks
+how well a single infinite free set can do at every length.
+
+\heading{Lengths and selected points}
+If $A$ uses only the initial interval and added blocks of (1), then
+$A(G_j)-A(M_0)\le S_j$. The right side allows every position in a block,
+even though a free set may have to omit many. The denominator in
+$S_j/G_j$ counts all positions below $G_j$. Since $r_3(G_j)\le G_j$,
+replacing $G_j$ by $r_3(G_j)$ can increase a positive ratio.
+Consequently (2) gives no quarter upper bound for $A(G_j)/r_3(G_j)$
+at positive gap ends.
+
+\term{The unrestricted theorem.}The Atlas result
+\atlas{StrictQuarter.lean}{\texttt{Strict.strict\_quarter}} provides one infinite free set
+$A$ and one positive integer $q$ such that
+\[
+ (q+1)r_3(n)\le 4q\,A(n)\qquad\text{for every }n\in\mathbb N .
+\]
+For $n>0$, the singleton $\{0\}$ gives $r_3(n)\ge1$, so the same $A$ has
+$A(n)/r_3(n)\ge1/4+1/(4q)$ at every positive length. At zero the
+integer statement reads $0\le0$. The
+\atlas{Uniform.lean}{finite maximum} is attained, and the
+\atlas{Audit.lean}{expanded statement} compares $A$ with every finite free competitor.
+This theorem assumes no growth condition on $r_3$. It leaves the optimal
+uniform constant and an asymptotic formula for $r_3$ undetermined.
+
+\heading{Three tests for unions}
+\term{Residues modulo three.}Let $A,B$ be free and contained in residue
+classes $0,1$ modulo $3$, respectively. A progression with step divisible
+by $3$ stays in one class. Every other step visits all three classes.
+Hence $A\cup B$ is free without any ordering condition.
+
+\term{Parity at a cut.}For any $L\in\mathbb N$, let $A,B$ be free with $A$ contained
+in the even numbers below $L$ and $B$ in the odd numbers at least $L$.
+There is no upper cutoff on $B$.
+A crossing would have an even first term and an odd last term.
+Their sum cannot equal $2b$. Thus $A\cup B$ is free.
+
+\term{A failed extension.}At $M=2$ take $\{1\}$ in $[0,M)$ and translate
+$\{0,3\}$ by $2M$ into $[2M,4M)$. Both pieces are free. Their union
+contains the progression $1,4,7$, so this placement offers no universal guarantee.
+
+\heading{The logarithmic comparison}
+Lean checks $3^8<3^3\cdot 2^8$ and $3^5=243<256=2^8$.
+Dividing by $2^8$ and taking logarithms gives
+$8\log_3(3/2)<3$, hence $\tfrac23\log_3(3/2)<\tfrac14$.
+The logarithmic argument is a written deduction. The integer comparison alone proves
+no averaging result for shifted schedules.
+
+\sourcebar
+{\small\color{slate}
+\term{Replay.}Use Lean 4.35.0 and Python 3.10 or later at the linked revisions.
+Check the \wall{Solution.lean}{seven targets} with
+\wall{verify.py}{\texttt{python -I -B verify.py}} at the block study root
+(\texttt{88ec17a8d90d}). In Atlas
+\texttt{lab/strict\_quarter} (\texttt{55c7981d9144}), run
+\atlas{replay.py}{\texttt{python -B replay.py}}.\par
+OpenAI Codex prepared this AI-assisted explanatory note. It is unrefereed
+and makes no claim of priority or endorsement by the author of the formalization.\par}
+\end{document}

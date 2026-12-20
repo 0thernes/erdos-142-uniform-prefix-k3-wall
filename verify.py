@@ -22,6 +22,7 @@ SOURCES = {"UniformPrefixK3Wall.lean", "Solution.lean", "VerifyAxioms.lean",
            "Challenge.lean", "comparator.json", "axioms.txt", "lakefile.toml", "lake-manifest.json",
            "lean-toolchain", "verify.py", "README.md", "formalization.yaml",
            ".github/workflows/verify.yml", "IntegerGap.lean", "review/enumerate.py",
+           "review/BlockLengths.tex", "review/BlockLengths.pdf",
            "review/IntegerGap.tex", "review/IntegerGap.pdf", "CITATION.cff", "LICENSE",
            ".github/workflows/palomar-preflight.yml", ".gitattributes", ".gitignore"}
 
@@ -40,7 +41,7 @@ def read_sources():
         value = path.read_bytes()
         require(hashlib.sha256(value).hexdigest() == digest, "Changed file: " + name)
         contents[name] = value
-    require(SOURCES <= contents.keys(), "Missing inputs in manifest")
+    require(SOURCES == contents.keys(), "Manifest and expected inventory differ")
     return contents
 
 

@@ -6,6 +6,10 @@ Alexander Stephen Donahue · [ORCID](https://orcid.org/0009-0006-8168-9648) · I
 
 [Lean source](UniformPrefixK3Wall.lean) · [Seven comparison targets](Solution.lean) · [Dependency checks](VerifyAxioms.lean) · [Expected output](axioms.txt) · [Citation](CITATION.cff) · [Metadata](formalization.yaml)
 
+## Why the two quarter bounds are compatible
+
+The [two-page note](review/BlockLengths.pdf) ([LaTeX](review/BlockLengths.tex)) derives the original length inequality and explains the choice of denominator. Here the fraction is $S_j/G_j$. The [strict-quarter theorem](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/Audit.lean) compares the count in one infinite progression-free set to the finite maximum $r_3(n)$ at every prefix. Dividing by a smaller denominator can increase a ratio. The length inequality therefore gives no quarter ceiling for that comparison. The note also gives examples using residues, parity and a failed placement.
+
 ## The original quarter bound
 
 Write $M_i$ for the old horizon and $G_i$ for the start of the new block $[G_i,M_{i+1})$. The model assumes
@@ -79,7 +83,7 @@ lake env leanchecker --fresh Solution
 lake env leanchecker --fresh IntegerGap
 ```
 
-Rebuild the paper with `tectonic review/IntegerGap.tex` (tested with Tectonic 0.17.0). PDF timestamps can vary between builds.
+Rebuild the explanatory note with `tectonic review/BlockLengths.tex` and the exact endpoint paper with `tectonic review/IntegerGap.tex` (tested with Tectonic 0.17.0). PDF timestamps can vary between builds.
 
 The dependency file requests eight results from the main development, seven targets from `Solution.lean` and fourteen results from `IntegerGap.lean`. It separately type-checks the subset theorem against the original progression-free predicate, the rate, the one-third bound and the strict comparison. The seven comparison targets are unchanged. Expect only `propext` and `Quot.sound` or no axioms. [Challenge.lean](Challenge.lean) is an isolated comparison template with seven intentional `sorry` placeholders. It is excluded from the proof targets. The zero-placeholder claim covers the proof modules only. A matching checksum checks file integrity against the manifest. It does not authenticate the author.
 
