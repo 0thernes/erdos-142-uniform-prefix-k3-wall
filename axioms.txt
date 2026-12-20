@@ -1,0 +1,15 @@
+'UniformPrefixK3Wall.pure_gap_cumulative_bound' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.pure_gap_quarter_wall' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.pure_gap_quarter_ratio' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.base3Schedule_tight' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.mod3_zero_one_no_mixed_ap3' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.parallel_mod3_pythagorean_comma' does not depend on any axioms
+'UniformPrefixK3Wall.k3_base4_crossing_witness' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.parity_two_block_zero_gap' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.Palomar.target_pure_gap_cumulative_bound' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.Palomar.target_pure_gap_quarter_wall' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.Palomar.target_base3Schedule_tight' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.Palomar.target_mod3_zero_one_no_mixed_ap3' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.Palomar.target_parallel_mod3_pythagorean_comma' does not depend on any axioms
+'UniformPrefixK3Wall.Palomar.target_k3_base4_crossing_witness' depends on axioms: [propext, Quot.sound]
+'UniformPrefixK3Wall.Palomar.target_parity_two_block_zero_gap' depends on axioms: [propext, Quot.sound]

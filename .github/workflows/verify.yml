@@ -7,24 +7,41 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
 
-      - name: Install elan and Lean 4.35.0
+      - name: Check every tracked file before building
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          set -euo pipefail
+          git ls-files | grep -vxF CHECKSUMS.sha256 | LC_ALL=C sort > "$RUNNER_TEMP/files"
+          cut -c67- CHECKSUMS.sha256 | LC_ALL=C sort | diff -u "$RUNNER_TEMP/files" -
+          sha256sum -c CHECKSUMS.sha256
+
+      - name: Install pinned elan and Lean
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
 
-      - name: Build and verify Lean 4.35.0 proofs (zero Mathlib)
+      - name: Check proofs and exact dependency output
         run: |
-          lake build
-          lake env lean -DwarningAsError=true VerifyAxioms.lean
+          set -euo pipefail
+          lake build UniformPrefixK3Wall Solution
+          lake env lean -DwarningAsError=true VerifyAxioms.lean | diff -u axioms.txt -
           lake env leanchecker --fresh UniformPrefixK3Wall
           lake env leanchecker --fresh Solution
-
-      - name: Verify SHA-256 manifest
-        run: sha256sum -c CHECKSUMS.sha256
+          git diff --exit-code

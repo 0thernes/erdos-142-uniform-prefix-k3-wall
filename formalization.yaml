@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
-  name: 'Universal k = 3 Uniform Prefix 1/4 Pure-Gap Wall and Pythagorean-Comma Obstruction (Zero-Mathlib Lean 4)'
-  description: 'Zero-Mathlib, constructive (zero Classical.choice) Lean 4.35.0 formalization of 7 structural theorems on infinite 3-AP-free prefix sets (Playbook #40 / Atlas Issue #8 / SP-46): (1) telescoping half-horizon bound 2 * occupiedLen(j) + M_0 <= M_j for every crossing-free pure-gap schedule; (2) universal 1/4 pure-gap wall 4 * occupiedLen(j) + 2 * M_0 <= G_j; (3) exact tightness of the base-3 schedule at every stage; (4) complete independence of 3-AP-free sets on 3Z and 3Z+1; (5) exact integer Pythagorean-comma certificate 3^5 = 243 < 256 = 2^8 proving (2/3) * log_3(3/2) < 1/4 for parallel mod-3 universes; (6) explicit {1,4,7} crossing refutation of base-4 gluing at k = 3; and (7) zero-gap even/odd two-block gluing.'
+  name: 'Pure-gap block lengths and progression-free unions for k = 3'
+  description: 'Lean 4.35.0 on natural numbers. Seven comparison targets cover telescoping, a sharp quarter bound on block length, residue and parity unions, an integer inequality and a crossing example. No Mathlib dependency.'
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -30,7 +30,7 @@ sources:
   author_endorsement: participated
   note: Original zero-Mathlib constructive Lean 4.35.0 formalization (not externally peer reviewed; companion to erdos-142-atlas Issue #8 and lab/uniform_prefix_k4/).
 status:
-  scope: '7 unconditional zero-Mathlib constructive Lean 4.35.0 theorems establishing the exact 1/4 pure-gap barrier and mod-3 Pythagorean-comma obstruction for infinite 3-AP-free prefix sets. Leaves the unrestricted k = 3 uniform prefix liminf > 1/4 question (allowing non-pure-gap / non-congruence interleaving) and Erdos Problem #142 open.'
+  scope: 'Solution.lean and UniformPrefixK3Wall.lean prove the listed statements. Challenge.lean is a separate statement template with seven intentional placeholders. The length bound makes no claim about the ratio to r_3. Atlas issue 8 is resolved by the separate strict quarter proof at https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -81,7 +81,7 @@ automation:
     - Gemini (Antigravity)
     framework: Antigravity
     tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, -DwarningAsError=true.
-  notes: AI-assisted formalization under human mathematical oversight; zero sorry, zero native_decide, zero Classical.choice.
+  notes: 'AI-assisted formalization. Placeholder counts here refer to the proof modules only.'
 review:
   status: self-assessed
-  notes: Not externally peer reviewed. Independently verified locally with Lean 4.35.0 (-DwarningAsError=true) and leanchecker --fresh.
+  notes: Self-assessed. No external peer review is claimed. See README.md for reproduction commands.

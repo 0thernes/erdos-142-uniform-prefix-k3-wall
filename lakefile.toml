@@ -1,5 +1,5 @@
 name = "UniformPrefixK3Wall"
-version = "0.1.0"
+version = "1.0.1"
 defaultTargets = ["UniformPrefixK3Wall", "Solution"]
 
 [[lean_lib]]
