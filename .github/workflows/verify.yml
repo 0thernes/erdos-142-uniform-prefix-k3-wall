@@ -37,7 +37,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
 
-      - name: Compare statements, build in isolation and replay both proofs
+      - name: Check endpoint triples and subset pairs, compare statements and replay three proof modules
         run: |
           set -euo pipefail
           python3 -B verify.py

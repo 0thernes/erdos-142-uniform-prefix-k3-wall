@@ -1,6 +1,9 @@
 name = "UniformPrefixK3Wall"
-version = "1.0.1"
-defaultTargets = ["UniformPrefixK3Wall", "Solution"]
+version = "1.1.0"
+defaultTargets = ["UniformPrefixK3Wall", "Solution", "IntegerGap"]
+
+[[lean_lib]]
+name = "IntegerGap"
 
 [[lean_lib]]
 name = "UniformPrefixK3Wall"

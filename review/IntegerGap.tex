@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact integer endpoints for three-term progressions crossing a gap},
+pdfauthor={Alexander Stephen Donahue},pdfsubject={Sharp finite bound and uniform convergence estimate for block lengths},
+pdfkeywords={arithmetic progressions, Lean 4, interval endpoints, additive combinatorics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{3em}
+\title{Exact integer endpoints for three-term progressions\\crossing a gap}
+\author{Alexander Stephen Donahue\\
+\small Independent researcher\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two half-open integer intervals we characterize the absence of a three-term arithmetic progression using both. Both endpoint constraints admit a one-unit improvement over a convenient sufficient test. For iterated schedules we give an exact identity for the resulting loss, classify equality at every finite stage, and exhibit a single schedule attaining equality at all stages. The optimal bound over all finite stages is one third. We derive a uniform rate for the quarter bound and show that the sharp schedule has ratios strictly above one quarter from stage two onward, tending to one quarter. We distinguish counts of available positions from counts of elements in progression-free sets.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D10, 68V15.
+
+\section{Introduction}
+A block construction can eliminate progressions crossing a gap before selecting progression-free subsets inside the blocks. A sufficient test used in the uniform-prefix study~\cite{prefix} places the next block at $G\geq 2M$ and its right endpoint at $N\leq 2G-M$. On an integer interval the last point of $[0,M)$ is $M-1$. Keeping that distinction gives an exact criterion and changes the cumulative finite correction. The earlier bound for schedules satisfying the original hypotheses remains valid.
+
+\section{Preliminaries}
+Fix integers $1\leq M\leq G<N$. Let $I=[0,M)\cap\mathbb Z$ and $J=[G,N)\cap\mathbb Z$. A crossing is a triple $a<b<c$ in $I\cup J$ with $a+c=2b$ that meets both intervals. This is a universal test on the ambient intervals. Specific sparse subsets can avoid crossings even when the intervals contain one.
+
+\section{Endpoint criterion and cumulative bounds}
+\begin{theorem}\label{th:one}
+There is no crossing if and only if
+\[
+ 2M\leq G+1,\qquad N+M\leq 2G+1.
+\]
+\end{theorem}
+\begin{proof}
+If $b\in I$, then $c=2b-a\leq 2M-2<G$. If $b\in J$, then $a=2b-c\geq 2G-N+1\geq M$. Both exclude a crossing. Conversely, if the first inequality fails, the triple
+$(2M-2-G,M-1,G)$ crosses. If the second fails, the triple
+$(M-1,G,2G-M+1)$ crosses. In each case the failed inequality puts the outer endpoint inside the required interval, and $G\geq M$ makes the triple strictly increasing.
+\end{proof}
+For example, $M=2,G=3,N=5$ gives the four available points $0,1,3,4$. There is no crossing although both unshifted inequalities fail.
+
+At each index $i\geq0$, let $(M_i,G_i,M_{i+1})$ satisfy the hypotheses and conclusion of Theorem~\ref{th:one}. Define
+\[
+ S_j=\sum_{i<j}(M_{i+1}-G_i),\qquad
+ D_j=\sum_{i<j}(2G_i+1-M_{i+1}-M_i).
+\]
+Here $S_j$ counts available positions in the added blocks, excluding the initial interval. Each summand of $D_j$ is nonnegative.
+\begin{theorem}\label{th:all}
+For every $j$,
+\[
+ 4S_j+2M_0+2D_j+(G_j+1-2M_j)=G_j+1+2j.
+\]
+Consequently $4S_j+2M_0\leq G_j+1+2j$. Equality holds exactly when
+$G_j+1=2M_j$ and $M_{i+1}+M_i=2G_i+1$ for every $i<j$.
+\end{theorem}
+\begin{proof}
+Twice the $i$th block length plus the $i$th summand of $D_j$ is
+$M_{i+1}-M_i+1$. Summation gives $2S_j+M_0+D_j=M_j+j$. Double this identity and add $G_j+1-2M_j$ to each side. Both losses are nonnegative. A sum of nonnegative integers vanishes exactly when each summand vanishes.
+\end{proof}
+\begin{corollary}
+The finite correction is attained simultaneously for all $j$.
+\end{corollary}
+\begin{proof}
+Take $M_0=2$, $G_i=2M_i-1$ and $M_{i+1}=3M_i-1$. Induction gives $M_i\geq2$. The intervals are admissible and both equalities in Theorem~\ref{th:all} hold. Thus $4S_j+4=G_j+1+2j$.
+\end{proof}
+
+\section{Choosing the points inside the blocks}
+Call a pair of intervals universally safe if for every progression-free
+$A\subseteq I$ and every progression-free $B\subseteq J$ the union
+$A\cup B$ is progression-free. Theorem~\ref{th:one} also characterizes
+universal safety. Indeed, if the union contains a progression, its three
+points cannot all come from one piece. Conversely, given a crossing,
+choose exactly its points in each interval. The two pieces each have
+at most two points, so they are progression-free, and their union fails
+the test. This explains the universal quantifier. For individual pieces
+the endpoint test need only be sufficient.
+
+\section{Sharp bound over all finite stages}
+\begin{theorem}
+Every exact schedule satisfies $3S_j\leq G_j$. This constant is sharp.
+\end{theorem}
+\begin{proof}
+The conditions give $M_{i+1}\geq G_i+1\geq2M_i$, so $M_i\geq2^i$.
+Consequently $3j\leq M_j+1$ for $j=0,1$ and for $j\geq3$.
+For the latter range start with $9=2^3+1$ and double at each step,
+using $2^j\geq3$. In these cases the telescoping identity gives
+\[
+ 6S_j\leq 3M_j+3j-3\leq4M_j-2\leq2G_j.
+\]
+At $j=2$ the same argument works if $M_2\geq5$. The sole remaining
+case has $M_2=4$, so $2S_2\leq5$, $S_2\leq2$ and $G_2\geq7$.
+For attainment use $M_0=1$, $G_i=2M_i-1$, $M_{i+1}=3M_i-1$.
+These positive horizons satisfy both endpoint conditions with equality
+and give nonempty blocks. Then $G_0=1$, $M_1=2$, $S_1=1$ and $G_1=3$.
+The first two intervals are adjacent singletons, allowed by $M\leq G$.
+\end{proof}
+
+\section{How quickly the finite correction disappears}
+The convenient unshifted test gives a quarter bound even at finite stages.
+For the exact integer test there is a different answer.
+\begin{theorem}\label{th:rate}
+For every admissible schedule and integers $k\geq1$ and $j\geq4k$,
+\[
+ k(4S_j)\leq (k+1)G_j,\qquad
+ \frac{S_j}{G_j}\leq\frac14+\frac{1}{4k}.
+\]
+The schedule of the corollary satisfies $S_j/G_j>1/4$ precisely for
+$j\geq2$. Its ratios tend to $1/4$.
+\end{theorem}
+\begin{proof}
+The next block is nonempty, so $M_{j+1}\geq G_j+1\geq2M_j$.
+In particular $j^2+1\leq2M_j$ for every $j$. To see this by induction,
+use the doubling inequality and $M_0\geq1$ for $j=0,1,2$.
+For the step from $j=2$, $10\leq2(2^2+1)$, and for $j\geq3$,
+$2j+1\leq j^2$. Thus $(j+1)^2+1\leq 2(j^2+1)$ for $j\geq2$.
+Now $4kj\leq j^2\leq 2M_j\leq 2G_j$. Theorem~\ref{th:all} gives
+$4S_j\leq G_j+2j$. Multiplying by $k$ and using $2kj\leq G_j$ proves
+the bound. Division is legitimate since $G_j\geq M_j\geq1$ and $k>0$.
+For the example, $4S_j-G_j=2j-3$. This gives the strict comparison and,
+together with the upper bound for arbitrarily large $k$, the asserted
+limit.
+\end{proof}
+For example, at $j=2$ the sharp schedule has $S_2=2+5=7$ and
+$G_2=27$. In particular $4S_2=28>27$. The finite inequality
+$4S_j\leq G_j$ for the original schedules cannot be carried over
+unchanged.
+
+\section{Verification and scope}
+The file \texttt{IntegerGap.lean} uses Lean 4.35.0~\cite{lean} with no explicit imports.
+Theorems \texttt{exact\_test} and \texttt{universal\_test} check the
+two endpoint equivalences. The finite identity and its consequences
+are \texttt{exact\_slack}, \texttt{finite\_bound}, \texttt{equality}
+and \texttt{attained}. The sharp one-third bound is checked in
+\texttt{third\_bound} and \texttt{third\_attained}. Theorems \texttt{growth}, \texttt{uniform\_bound}
+and \texttt{sharp\_above} check the integer growth estimate, the
+cross-multiplied bound and the strict comparison. Division and passage
+to the limit are deductions in this paper. The separate enumeration
+tests all 147,440 admissible triples through $N=96$, of which 49,920
+are safe. The unshifted test misses 1,536 safe triples. For $N\leq10$ the script also tests all
+15,869 pairs of internally progression-free subsets over these triples.
+
+\paragraph{Scope.}
+The function $r_3(N)$ is the largest size of a three-term-progression-free subset of $[0,N)$. An upper bound on $S_j$ relative to $G_j$ alone does not bound the ratio of selected points to $r_3(G_j)$ by the same constant. The denominators differ. No unrestricted normalized prefix result, priority assertion or resolution of Erd\H{o}s problem 142 is claimed. AI assistance was used in deriving, formalizing and writing this study. It awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{prefix} A. S. Donahue, \emph{Uniform prefix bounds for $k=3$}, source file \texttt{UniformPrefixK3Wall.lean} in \href{https://github.com/0thernes/erdos-142-uniform-prefix-k3-wall/tree/21f5a4daa4234bf19f9b8d45b2a05ca30f7a5a9a}{the uniform-prefix repository}, revision \texttt{21f5a4d}, 2026.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer, 2021, 625--635.
+\end{thebibliography}
+\end{document}

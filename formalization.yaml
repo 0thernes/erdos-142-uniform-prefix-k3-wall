@@ -3,7 +3,7 @@
 version: v0.4
 project:
   name: 'Pure-gap block lengths and progression-free unions for k = 3'
-  description: 'Lean 4.35.0 on natural numbers. Seven comparison targets cover telescoping, a sharp quarter bound on block length, residue and parity unions, an integer inequality and a crossing example. No Mathlib dependency.'
+  description: 'Lean 4.35.0 on natural numbers. Seven comparison targets cover telescoping, a sharp quarter bound on block length, residue and parity unions, an integer inequality and a crossing example. A separate module proves the exact integer separation test, the optimal finite one-third bound and an eventual quarter estimate. No Mathlib dependency.'
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -30,7 +30,7 @@ sources:
   author_endorsement: participated
   note: Original zero-Mathlib constructive Lean 4.35.0 formalization (not externally peer reviewed; companion to erdos-142-atlas Issue #8 and lab/uniform_prefix_k4/).
 status:
-  scope: 'Solution.lean and UniformPrefixK3Wall.lean prove the listed statements. Challenge.lean is a separate statement template with seven intentional placeholders. The length bound makes no claim about the ratio to r_3. Atlas issue 8 is resolved by the separate strict quarter proof at https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter'
+  scope: 'Solution.lean and UniformPrefixK3Wall.lean cover the seven comparison targets. IntegerGap.lean is checked separately without an external comparator. The limit argument is given in the paper. Challenge.lean is a separate statement template with seven intentional placeholders. The length bound makes no claim about the ratio to r_3. Atlas issue 8 is resolved by the separate strict quarter proof at https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -72,6 +72,38 @@ status:
     sorry_count: 0
     axioms: *id001
     comparator_config: comparator.json
+  - declaration: IntegerGap.universal_test
+    file: IntegerGap.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: IntegerGap.exact_slack
+    file: IntegerGap.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: IntegerGap.equality
+    file: IntegerGap.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: IntegerGap.attained
+    file: IntegerGap.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: IntegerGap.third_bound
+    file: IntegerGap.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: IntegerGap.third_attained
+    file: IntegerGap.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: IntegerGap.uniform_bound
+    file: IntegerGap.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: IntegerGap.sharp_above
+    file: IntegerGap.lean
+    sorry_count: 0
+    axioms: *id001
 automation:
   methods:
   - method: manual
@@ -79,7 +111,8 @@ automation:
   - method: agent
     models:
     - Gemini (Antigravity)
-    framework: Antigravity
+    - OpenAI Codex
+    framework: Antigravity and Codex
     tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, -DwarningAsError=true.
   notes: 'AI-assisted formalization. Placeholder counts here refer to the proof modules only.'
 review:

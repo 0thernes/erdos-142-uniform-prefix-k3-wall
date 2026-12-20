@@ -10,13 +10,20 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ("UniformPrefixK3Wall", "Solution")
+MODULES = ("UniformPrefixK3Wall", "Solution", "IntegerGap")
+GAP_RESULTS = (
+    "glues_iff", "exact_test", "boundary", "exact_slack", "zero_loss", "equality",
+    "attained", "universal_test", "finite_bound", "growth", "uniform_bound", "sharp_above",
+    "third_bound", "third_attained",
+)
 ALLOWED = {"propext", "Quot.sound"}
 PREFIX = "UniformPrefixK3Wall.Palomar."
 SOURCES = {"UniformPrefixK3Wall.lean", "Solution.lean", "VerifyAxioms.lean",
            "Challenge.lean", "comparator.json", "axioms.txt", "lakefile.toml", "lake-manifest.json",
            "lean-toolchain", "verify.py", "README.md", "formalization.yaml",
-           ".github/workflows/verify.yml"}
+           ".github/workflows/verify.yml", "IntegerGap.lean", "review/enumerate.py",
+           "review/IntegerGap.tex", "review/IntegerGap.pdf", "CITATION.cff", "LICENSE",
+           ".github/workflows/palomar-preflight.yml", ".gitattributes", ".gitignore"}
 
 
 def require(ok, msg):
@@ -61,6 +68,7 @@ def check_statements(contents):
     # runs separately. This script makes no external acceptance claim.
     core = ["UniformPrefixK3Wall." + name.removeprefix("target_") for name, _ in sigs]
     expected = set(core + targets + ["UniformPrefixK3Wall.pure_gap_quarter_ratio"])
+    expected.update("IntegerGap." + n for n in GAP_RESULTS)
     audit = contents["VerifyAxioms.lean"].decode()
     reports = re.findall(r"^#print axioms (\S+)$", audit, re.M)
     require(len(reports) == len(expected) and set(reports) == expected, "Missing audit target")
@@ -72,8 +80,7 @@ def check_reports(text, expected):
     pat = re.compile(r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$")
     for line in text.splitlines():
         match = pat.fullmatch(line.strip())
-        if match is None:
-            continue
+        require(match is not None, "Unexpected dependency output: " + line)
         name, raw = match.groups()
         require(name in expected and name not in found, "Duplicate or unknown result: " + name)
         dependencies = {a.strip() for a in (raw or "").split(",") if a.strip()}
@@ -84,20 +91,53 @@ def check_reports(text, expected):
     require(found == expected, "Missing dependency reports: " + str(sorted(expected - found)))
 
 
+def negative_controls(files, expected):
+    """Try plausible corruptions without changing the source tree."""
+    def rejects(label, function, *args):
+        try:
+            function(*args)
+        except ValueError:
+            return
+        raise ValueError("Unexpected acceptance: " + label)
+
+    for file, old, new in (
+        ("Solution.lean", b"3 ^ 8 <", b"3 ^ 7 <"),
+        ("Solution.lean", b"2 * M i", b"3 * M i"),
+        ("VerifyAxioms.lean", b"#print axioms IntegerGap.uniform_bound", b""),
+        ("VerifyAxioms.lean", b"#print axioms IntegerGap.third_attained", b""),
+        ("comparator.json", b'"propext"', b'"Classical.choice"'),
+    ):
+        require(old in files[file], f"Obsolete test for {file}: {old}")
+        rejects(file, check_statements, files | {file: files[file].replace(old, new, 1)})
+    reports = files["axioms.txt"].decode()
+    check_reports(reports, expected)
+    lines = reports.splitlines()
+    rejects("omitted result", check_reports, "\n".join(lines[:-1]), expected)
+    rejects("duplicate result", check_reports, reports + "\n" + lines[-1], expected)
+    dependency = "'IntegerGap.uniform_bound' depends on axioms: [propext,"
+    require(dependency in reports, "No rate theorem in axiom test")
+    for dep in ("Classical.choice", "sorryAx", "Lean.trustCompiler", "Lean.ofReduceBool"):
+        rejects(dep, check_reports, reports.replace(dependency, dependency + " " + dep + ","), expected)
+    print("Rejected 11 altered inputs and dependency reports.", flush=True)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     files = read_sources()
     expected = check_statements(files)
+    negative_controls(files, expected)
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         build = Path(tmp)
         # The statement template is deliberately absent from the proof build.
         for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
-                     "VerifyAxioms.lean", "Solution.lean", "UniformPrefixK3Wall.lean"):
+                     "VerifyAxioms.lean", *(m + ".lean" for m in MODULES)):
             (build / name).write_bytes(files[name])
+        (build / "enumerate.py").write_bytes(files["review/enumerate.py"])
+        subprocess.run([sys.executable, "-I", "-B", "enumerate.py"], cwd=build, check=True)
         env = os.environ.copy()
         env.pop("LEAN_PATH", None)
         env.pop("LEAN_SRC_PATH", None)
-        env.setdefault("LEAN_NUM_THREADS", "1")
+        env["LEAN_NUM_THREADS"] = "1"
 
         def lake(*args):
             process = subprocess.run(["lake", *args], cwd=build, env=env,
@@ -115,7 +155,7 @@ def main():
         require(reports == files["axioms.txt"].decode(), "Dependency output differs from axioms.txt")
         for module in MODULES:
             lake("env", "leanchecker", "--fresh", module)
-    print(f"PASS. {len(files)} file digests, seven target headers, {len(expected)} dependency reports and two kernel replays.")
+    print(f"PASS. {len(files)} file digests, seven target headers, {len(expected)} dependency reports and {len(MODULES)} kernel replays.")
 
 
 if __name__ == "__main__":
