@@ -37,11 +37,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
 
-      - name: Check proofs and exact dependency output
+      - name: Compare statements, build in isolation and replay both proofs
         run: |
           set -euo pipefail
-          lake build UniformPrefixK3Wall Solution
-          lake env lean -DwarningAsError=true VerifyAxioms.lean | diff -u axioms.txt -
-          lake env leanchecker --fresh UniformPrefixK3Wall
-          lake env leanchecker --fresh Solution
+          python3 -B verify.py
           git diff --exit-code
