@@ -2,7 +2,7 @@
 
 Alexander Stephen Donahue · [ORCID](https://orcid.org/0009-0006-8168-9648) · Independent researcher · Apache-2.0
 
-**SP-46 · gap · proof-checked.** At each gap end, the available length of the preceding blocks in a `PureGapSchedule` is at most one quarter of the horizon. The base-three schedule attains equality in the bound with its initial correction. This is a statement about *interval lengths*. The initial segment $[0,M_0)$ is excluded from the block sum.
+**SP-46 · gap · proof-checked.** At each gap end, the available length of the preceding blocks in a `PureGapSchedule` is at most one quarter of the horizon. The base-three schedule attains equality in the bound with its initial correction. This is a statement about *interval lengths*. The initial segment $[0,M_0)$ is excluded from the block sum. Erdős #142 remains open.
 
 [Lean source](UniformPrefixK3Wall.lean) · [Seven comparison targets](Solution.lean) · [Dependency checks](VerifyAxioms.lean) · [Expected output](axioms.txt) · [Citation](CITATION.cff) · [Metadata](formalization.yaml)
 
